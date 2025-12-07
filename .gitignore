@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+client/node_modules/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+server/database.db
+
+# Build outputs
+client/build/
+dist/
+
+# Environment variables
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Movies directory (large files)
+Movies/
+
+# Logs
+*.log
+npm-debug.log*
+

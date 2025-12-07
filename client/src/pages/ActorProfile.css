@@ -1,0 +1,118 @@
+.actor-profile {
+  padding: 2rem 0;
+}
+
+.actor-header {
+  margin-bottom: 3rem;
+}
+
+.actor-cover {
+  width: 100%;
+  height: 400px;
+  overflow: hidden;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+}
+
+.actor-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.actor-main-info {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+.actor-profile-pic {
+  width: 200px;
+  height: 300px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 3px solid #333;
+}
+
+.actor-profile-pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.actor-details h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.actor-stats {
+  display: flex;
+  gap: 2rem;
+  color: #999;
+  font-size: 1.1rem;
+}
+
+.actor-tags {
+  margin-bottom: 3rem;
+}
+
+.actor-movies {
+  margin: 3rem 0;
+}
+
+.actor-movies h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.movies-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+.movie-card {
+  background: #1a1a1a;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.2s;
+}
+
+.movie-card:hover {
+  transform: translateY(-4px);
+}
+
+.movie-card img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+
+.actor-screencaps {
+  margin: 3rem 0;
+}
+
+.actor-screencaps h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.screencaps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.screencap-item {
+  background: #1a1a1a;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.screencap-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+

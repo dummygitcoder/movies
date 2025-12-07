@@ -1,0 +1,26 @@
+{
+  "name": "movie-streaming-backend",
+  "version": "1.0.0",
+  "description": "Backend server for movie streaming app",
+  "main": "server/index.js",
+  "scripts": {
+    "dev": "nodemon server/index.js",
+    "start": "node server/index.js"
+  },
+  "keywords": ["fastify", "sqlite", "api"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fastify/cors": "^9.0.1",
+    "@fastify/multipart": "^8.0.0",
+    "@fastify/static": "^6.12.0",
+    "better-sqlite3": "^9.2.2",
+    "fastify": "^4.24.3",
+    "mime-types": "^2.1.35",
+    "yup": "^1.3.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}
+
