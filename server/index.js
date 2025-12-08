@@ -127,8 +127,8 @@ async function initDatabase() {
     CREATE TABLE IF NOT EXISTS favorite_actors (
         actor_id INT PRIMARY KEY,
         FOREIGN KEY (actor_id) REFERENCES actors(id) ON DELETE CASCADE
-      )
-    `);
+    )
+  `);
 
     console.log('Database initialized successfully');
   } catch (error) {
@@ -443,9 +443,9 @@ fastify.register(async function (fastify) {
 
   fastify.delete('/api/movies/:id', async (request, reply) => {
     try {
-      const { id } = request.params;
+    const { id } = request.params;
       await query('DELETE FROM movies WHERE id = ?', [id]);
-      return { success: true };
+    return { success: true };
     } catch (error) {
       fastify.log.error('Error deleting movie:', error);
       return reply.code(500).send({ error: error.message || 'Internal server error' });
@@ -541,9 +541,9 @@ fastify.register(async function (fastify) {
 
   fastify.delete('/api/actors/:id', async (request, reply) => {
     try {
-      const { id } = request.params;
+    const { id } = request.params;
       await query('DELETE FROM actors WHERE id = ?', [id]);
-      return { success: true };
+    return { success: true };
     } catch (error) {
       fastify.log.error('Error deleting actor:', error);
       return reply.code(500).send({ error: error.message || 'Internal server error' });
@@ -554,7 +554,7 @@ fastify.register(async function (fastify) {
   fastify.get('/api/tags', async (request, reply) => {
     try {
       const tags = await query('SELECT * FROM tags ORDER BY name ASC');
-      return tags;
+    return tags;
     } catch (error) {
       fastify.log.error('Error fetching tags:', error);
       return reply.code(500).send({ error: error.message || 'Internal server error' });
@@ -579,9 +579,9 @@ fastify.register(async function (fastify) {
 
   fastify.delete('/api/tags/:id', async (request, reply) => {
     try {
-      const { id } = request.params;
+    const { id } = request.params;
       await query('DELETE FROM tags WHERE id = ?', [id]);
-      return { success: true };
+    return { success: true };
     } catch (error) {
       fastify.log.error('Error deleting tag:', error);
       return reply.code(500).send({ error: error.message || 'Internal server error' });
@@ -591,13 +591,13 @@ fastify.register(async function (fastify) {
   // Join table routes
   fastify.post('/api/movies/:movieId/actors/:actorId', async (request, reply) => {
     try {
-      const { movieId, actorId } = request.params;
+    const { movieId, actorId } = request.params;
       await query('INSERT INTO movie_actor (movie_id, actor_id) VALUES (?, ?)', [movieId, actorId]);
       return { success: true };
     } catch (error) {
       fastify.log.error('Error adding actor to movie:', error);
       if (error.code === 'ER_DUP_ENTRY') {
-        return reply.code(400).send({ error: 'Relationship already exists' });
+      return reply.code(400).send({ error: 'Relationship already exists' });
       }
       return reply.code(500).send({ error: error.message || 'Internal server error' });
     }
@@ -605,9 +605,9 @@ fastify.register(async function (fastify) {
 
   fastify.delete('/api/movies/:movieId/actors/:actorId', async (request, reply) => {
     try {
-      const { movieId, actorId } = request.params;
+    const { movieId, actorId } = request.params;
       await query('DELETE FROM movie_actor WHERE movie_id = ? AND actor_id = ?', [movieId, actorId]);
-      return { success: true };
+    return { success: true };
     } catch (error) {
       fastify.log.error('Error removing actor from movie:', error);
       return reply.code(500).send({ error: error.message || 'Internal server error' });
@@ -616,13 +616,13 @@ fastify.register(async function (fastify) {
 
   fastify.post('/api/movies/:movieId/tags/:tagId', async (request, reply) => {
     try {
-      const { movieId, tagId } = request.params;
+    const { movieId, tagId } = request.params;
       await query('INSERT INTO movie_tag (movie_id, tag_id) VALUES (?, ?)', [movieId, tagId]);
       return { success: true };
     } catch (error) {
       fastify.log.error('Error adding tag to movie:', error);
       if (error.code === 'ER_DUP_ENTRY') {
-        return reply.code(400).send({ error: 'Relationship already exists' });
+      return reply.code(400).send({ error: 'Relationship already exists' });
       }
       return reply.code(500).send({ error: error.message || 'Internal server error' });
     }
@@ -630,9 +630,9 @@ fastify.register(async function (fastify) {
 
   fastify.delete('/api/movies/:movieId/tags/:tagId', async (request, reply) => {
     try {
-      const { movieId, tagId } = request.params;
+    const { movieId, tagId } = request.params;
       await query('DELETE FROM movie_tag WHERE movie_id = ? AND tag_id = ?', [movieId, tagId]);
-      return { success: true };
+    return { success: true };
     } catch (error) {
       fastify.log.error('Error removing tag from movie:', error);
       return reply.code(500).send({ error: error.message || 'Internal server error' });

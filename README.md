@@ -1,189 +1,188 @@
-# 🎬 Movie Streaming Web App
+# Movie Streaming App
 
-A personal movie streaming web application built with Node.js, Fastify, React, and SQLite.
+A full-stack movie streaming application with support for 360° videos, actor profiles, tags, and screencap galleries.
 
-## 🛠️ Tech Stack
-
-- **Backend:** Node.js + Fastify
-- **Frontend:** React
-- **Database:** SQLite (better-sqlite3)
-- **Video Player:** Video.js with VR support
-- **Storage:** External NVMe SSD (1TB)
-
-## 📦 Installation
-
-### Prerequisites
-
-- Node.js (v16 or higher)
-- npm or yarn
-- Python 3 (for organizing script)
-
-### Setup
-
-1. **Install backend dependencies:**
-   ```bash
-   npm install
-   ```
-
-2. **Install frontend dependencies:**
-   ```bash
-   cd client
-   npm install
-   cd ..
-   ```
-
-3. **Create Movies directory:**
-   ```bash
-   mkdir Movies
-   ```
-
-4. **Start development servers:**
-   ```bash
-   npm run dev
-   ```
-
-   This will start:
-   - Backend server on `http://localhost:3001`
-   - Frontend dev server on `http://localhost:3000`
-
-## 📁 Project Structure
+## Project Structure
 
 ```
-.
-├── server/
-│   └── index.js          # Fastify backend server
-├── client/
-│   ├── src/
-│   │   ├── components/   # React components
-│   │   └── pages/        # Page components
-│   └── public/
-├── Movies/               # Movie storage (external NVMe)
-│   └── MovieName/
-│       ├── video.mp4
-│       └── screencaps.zip
-├── organize_movies.py    # Python script to organize files
-└── package.json
+/
+├── backend/          # Fastify + MySQL backend
+├── frontend/         # React + Vite frontend
+└── tools/            # Utility scripts
 ```
 
-## 🎯 Features
+## Features
 
-### 1. Admin Dashboard
-- Add/Edit/Delete Movies, Actors, Tags
-- Simple CRUD interface
+- 🎬 Movie streaming with 360° VR support
+- 👤 Actor profiles with movies and screencaps
+- 🏷️ Tag-based organization
+- 📸 Screencap gallery
+- 🔍 Advanced filtering and sorting
+- ⚙️ Admin dashboard for CRUD operations
+- 📦 ZIP-based screencap storage with streaming
 
-### 2. Movie Watch Page
-- Video player (normal or 360 VR)
-- Movie metadata (title, year, duration, views)
-- Tags and actors
-- Screencaps gallery
+## Prerequisites
 
-### 3. Actor Profile Page
-- Cover and profile pictures
-- Stats (views, movie count)
-- Movies grid
-- Actor tags
-- Screencaps from movies
+- Node.js 18+ and npm
+- MySQL 8.0+
+- Python 3.8+ (for organize_movies.py tool)
 
-### 4. Gallery Page
-- All screencaps from all movies
-- Sortable (newest, most viewed, A-Z)
+## Setup
 
-### 5. All Movies Page
-- Sortable by: Newest, Most Viewed, A-Z, Year
-- Filterable by: Tag, Actor
+### Backend Setup
 
-### 6. All Actors Page
-- Clean grid of actor cards
-- Links to actor profiles
-
-## 🗄️ Database Schema
-
-- **movies:** id, name, video_path, cover_path, duration, year, screencaps_zip_path, views, is_360
-- **actors:** id, name, profile_pic, cover_pic, views
-- **tags:** id, name
-- **movie_actor:** Many-to-many relationship
-- **movie_tag:** Many-to-many relationship
-- **actor_tag:** Many-to-many relationship
-- **favorite_movies:** Favorite movies
-- **favorite_actors:** Favorite actors
-
-## 📂 File Organization
-
-Movies should be organized in the following structure:
-
-```
-/Movies/
-   /MovieName/
-       video.mp4
-       screencaps.zip
+1. Navigate to backend directory:
+```bash
+cd backend
 ```
 
-## 🔧 Organizing Existing Files
+2. Install dependencies:
+```bash
+npm install
+```
 
-If you have messy movie files, use the Python script to organize them:
+3. Create `.env` file from `.env.example`:
+```bash
+cp .env.example .env
+```
+
+4. Update `.env` with your MySQL credentials:
+```env
+DB_HOST=localhost
+DB_PORT=3306
+DB_USER=root
+DB_PASSWORD=your_password
+DB_NAME=movie_streaming_app
+MOVIE_ROOT=F:/Movies/
+PORT=3001
+CORS_ORIGIN=http://localhost:5173
+```
+
+5. Create the database:
+```bash
+mysql -u root -p < db/schema.sql
+```
+
+6. Start the backend server:
+```bash
+npm run dev
+```
+
+The backend will run on `http://localhost:3001`
+
+### Frontend Setup
+
+1. Navigate to frontend directory:
+```bash
+cd frontend
+```
+
+2. Install dependencies:
+```bash
+npm install
+```
+
+3. Start the development server:
+```bash
+npm run dev
+```
+
+The frontend will run on `http://localhost:5173`
+
+## Usage
+
+### Organizing Movies
+
+Use the Python tool to organize your movie files:
 
 ```bash
-# Dry run (see what would be done)
-python organize_movies.py "D:\Movies" --dry-run
-
-# Actually organize files
-python organize_movies.py "D:\Movies"
+cd tools
+python organize_movies.py
 ```
 
-The script will:
-1. Detect video files
-2. Find corresponding screencap ZIP files
-3. Create organized folder structure
-4. Move files into folders
+Set environment variables:
+```bash
+# Windows PowerShell
+$env:SOURCE_FOLDER="C:\Users\YourName\Downloads"
+$env:MOVIE_ROOT="F:\Movies"
 
-## 🚀 Production Build
+# Linux/Mac
+export SOURCE_FOLDER="/path/to/source"
+export MOVIE_ROOT="/path/to/movies"
+```
 
-1. **Build frontend:**
-   ```bash
-   npm run build
-   ```
+The tool will:
+- Scan for video files (.mp4, .mkv, .avi, etc.)
+- Match them with screencap ZIP files
+- Organize into `F:/Movies/MovieName/` folders
+- Skip existing folders (unless overwrite is enabled)
 
-2. **Start production server:**
-   ```bash
-   npm start
-   ```
+### Admin Dashboard
 
-## 📝 API Endpoints
+Access the admin dashboard at `http://localhost:5173/admin` to:
+- Create/edit/delete movies, actors, and tags
+- Manage movie-actor and movie-tag associations
+- Set file paths (Windows absolute paths supported)
+
+### Windows Path Storage
+
+The app supports Windows absolute paths like `F:\Movies\MovieName\video.mp4`. These are stored exactly as provided and normalized for cross-platform compatibility.
+
+## API Endpoints
 
 ### Movies
-- `GET /api/movies` - List all movies (with sorting/filtering)
-- `GET /api/movies/:id` - Get movie details
+- `GET /api/movies` - Get all movies (with filters)
+- `GET /api/movies/:id` - Get movie by ID
 - `POST /api/movies` - Create movie
 - `PUT /api/movies/:id` - Update movie
 - `DELETE /api/movies/:id` - Delete movie
+- `GET /api/movies/:id/screencap/:name` - Get screencap image
 
 ### Actors
-- `GET /api/actors` - List all actors
-- `GET /api/actors/:id` - Get actor details
+- `GET /api/actors` - Get all actors
+- `GET /api/actors/:id` - Get actor by ID
 - `POST /api/actors` - Create actor
 - `PUT /api/actors/:id` - Update actor
 - `DELETE /api/actors/:id` - Delete actor
 
 ### Tags
-- `GET /api/tags` - List all tags
+- `GET /api/tags` - Get all tags
 - `POST /api/tags` - Create tag
 - `DELETE /api/tags/:id` - Delete tag
 
 ### Gallery
 - `GET /api/gallery` - Get all screencaps
 
-## 🎥 Video Player
+### Favorites
+- `GET /api/favorites/movies` - Get favorite movies
+- `POST /api/favorites/movies/:id` - Add favorite movie
+- `DELETE /api/favorites/movies/:id` - Remove favorite movie
 
-The app uses Video.js with VR plugin support for 360 videos. Set `is_360: true` in the database for 360 videos.
+## Screencap Handling
 
-## 📌 Notes
+The app supports two modes for screencaps:
 
-- Video files are served statically from the `/Movies` directory
-- Screencaps are stored as ZIP files to save space
-- The database is automatically initialized on first run
-- Views are automatically incremented when watching a movie
+1. **Extracted Folder Mode**: If `screencaps/` folder exists in the movie directory, images are served directly from the filesystem.
 
-## 🔒 Security
+2. **ZIP Mode**: If only a ZIP file exists, individual images are streamed on-demand using `yauzl` without loading the entire ZIP into memory.
 
-This is a personal app, not designed for multi-user systems. For production use, add authentication and authorization.
+## Technologies
 
+### Backend
+- Fastify v4
+- MySQL2
+- yauzl (ZIP streaming)
+- @fastify/multipart
+- @fastify/static
+
+### Frontend
+- React 18
+- Vite
+- React Router
+- Zustand
+- TailwindCSS
+- Video.js + videojs-vr
+
+## License
+
+ISC

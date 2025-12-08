@@ -6,9 +6,15 @@ function VideoPlayer({ src, is360 = false }) {
 
   useEffect(() => {
     let checkInterval;
+    let mounted = true;
     
     function initializePlayer() {
+      // Check if element is in DOM
       if (!videoRef.current || !window.videojs) return;
+      if (!document.body.contains(videoRef.current)) {
+        console.warn('Video element not in DOM yet, waiting...');
+        return;
+      }
 
       // Dispose existing player if any
       if (playerRef.current) {
@@ -81,19 +87,44 @@ function VideoPlayer({ src, is360 = false }) {
       playerRef.current = player;
     }
 
-    if (!window.videojs) {
-      // Wait for videojs to load from CDN
-      checkInterval = setInterval(() => {
-        if (window.videojs) {
-          clearInterval(checkInterval);
+    // Wait for DOM to be ready and videojs to load
+    const initTimeout = setTimeout(() => {
+      if (!window.videojs) {
+        // Wait for videojs to load from CDN
+        checkInterval = setInterval(() => {
+          if (window.videojs && videoRef.current && document.body.contains(videoRef.current)) {
+            clearInterval(checkInterval);
+            initializePlayer();
+          }
+        }, 100);
+      } else {
+        // Check if element is in DOM before initializing
+        if (videoRef.current && document.body.contains(videoRef.current)) {
           initializePlayer();
+        } else {
+          // Retry after a short delay
+          setTimeout(() => {
+            if (videoRef.current && document.body.contains(videoRef.current)) {
+              initializePlayer();
+            }
+          }, 200);
         }
-      }, 100);
-    } else {
-      initializePlayer();
-    }
+      }
+    }, 50);
 
     return () => {
+      clearTimeout(initTimeout);
+      if (checkInterval) {
+        clearInterval(checkInterval);
+      }
+      if (playerRef.current) {
+        playerRef.current.dispose();
+        playerRef.current = null;
+      }
+    };
+
+    return () => {
+      mounted = false;
       if (checkInterval) {
         clearInterval(checkInterval);
       }

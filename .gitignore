@@ -1,20 +1,16 @@
 # Dependencies
 node_modules/
-client/node_modules/
-
-# Database
-*.db
-*.sqlite
-*.sqlite3
-server/database.db
-
-# Build outputs
-client/build/
-dist/
+package-lock.json
+yarn.lock
 
 # Environment variables
 .env
 .env.local
+
+# Build outputs
+dist/
+build/
+*.log
 
 # IDE
 .vscode/
@@ -27,10 +23,9 @@ dist/
 .DS_Store
 Thumbs.db
 
-# Movies directory (large files)
-Movies/
-
-# Logs
-*.log
-npm-debug.log*
-
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python

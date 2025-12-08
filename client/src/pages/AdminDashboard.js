@@ -19,19 +19,19 @@ function AdminDashboard() {
 
   const fetchData = async () => {
     try {
-      if (activeTab === 'movies') {
-        const res = await fetch(`${API_BASE}/movies`);
-        const data = await res.json();
-        setMovies(data);
-      } else if (activeTab === 'actors') {
-        const res = await fetch(`${API_BASE}/actors`);
-        const data = await res.json();
-        setActors(data);
-      } else if (activeTab === 'tags') {
-        const res = await fetch(`${API_BASE}/tags`);
-        const data = await res.json();
-        setTags(data);
-      }
+    if (activeTab === 'movies') {
+      const res = await fetch(`${API_BASE}/movies`);
+      const data = await res.json();
+      setMovies(data);
+    } else if (activeTab === 'actors') {
+      const res = await fetch(`${API_BASE}/actors`);
+      const data = await res.json();
+      setActors(data);
+    } else if (activeTab === 'tags') {
+      const res = await fetch(`${API_BASE}/tags`);
+      const data = await res.json();
+      setTags(data);
+    }
     } catch (error) {
       console.error('Error fetching data:', error);
       alert('Error loading data. Please check the console.');
@@ -62,7 +62,7 @@ function AdminDashboard() {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
       alert(`${type.charAt(0).toUpperCase() + type.slice(1)} deleted successfully!`);
-      fetchData();
+    fetchData();
     } catch (error) {
       console.error('Error deleting:', error);
       alert(`Error deleting ${type}: ${error.message}`);
@@ -86,7 +86,7 @@ function AdminDashboard() {
         alert('Error loading movie data');
       }
     } else {
-      setEditing({ ...item, type });
+    setEditing({ ...item, type });
       setFormData({
         ...item,
         selectedActors: [],
@@ -100,39 +100,39 @@ function AdminDashboard() {
     const { type, id } = editing;
 
     try {
-      const method = id ? 'PUT' : 'POST';
-      const url = id ? `${API_BASE}/${type}/${id}` : `${API_BASE}/${type}`;
+    const method = id ? 'PUT' : 'POST';
+    const url = id ? `${API_BASE}/${type}/${id}` : `${API_BASE}/${type}`;
 
-      if (type === 'movies') {
-        // Handle file uploads for movies
-        const formDataToSend = new FormData();
-        
-        // Add text fields
-        formDataToSend.append('name', formData.name || '');
-        formDataToSend.append('duration', formData.duration || '');
-        formDataToSend.append('year', formData.year || '');
-        formDataToSend.append('is_360', formData.is_360 ? '1' : '0');
-        formDataToSend.append('cover_path', formData.cover_path || '');
-        
-        // Add files if they exist
-        if (formData.video_file) {
-          formDataToSend.append('video_file', formData.video_file);
+    if (type === 'movies') {
+      // Handle file uploads for movies
+      const formDataToSend = new FormData();
+      
+      // Add text fields
+      formDataToSend.append('name', formData.name || '');
+      formDataToSend.append('duration', formData.duration || '');
+      formDataToSend.append('year', formData.year || '');
+      formDataToSend.append('is_360', formData.is_360 ? '1' : '0');
+      formDataToSend.append('cover_path', formData.cover_path || '');
+      
+      // Add files if they exist
+      if (formData.video_file) {
+        formDataToSend.append('video_file', formData.video_file);
         } else if (id && formData.video_path) {
           // When editing, preserve existing video path if no new file
-          formDataToSend.append('video_path', formData.video_path);
-        }
-        
-        if (formData.screencaps_file) {
-          formDataToSend.append('screencaps_file', formData.screencaps_file);
+        formDataToSend.append('video_path', formData.video_path);
+      }
+      
+      if (formData.screencaps_file) {
+        formDataToSend.append('screencaps_file', formData.screencaps_file);
         } else if (id && formData.screencaps_zip_path) {
           // When editing, preserve existing screencaps path if no new file
-          formDataToSend.append('screencaps_zip_path', formData.screencaps_zip_path);
-        }
+        formDataToSend.append('screencaps_zip_path', formData.screencaps_zip_path);
+      }
 
         const response = await fetch(url, {
-          method,
-          body: formDataToSend
-        });
+        method,
+        body: formDataToSend
+      });
 
         if (!response.ok) {
           const errorData = await response.json().catch(() => ({ error: 'Unknown error' }));
@@ -185,13 +185,13 @@ function AdminDashboard() {
         }
 
         alert('Movie saved successfully!');
-      } else {
-        // For other types, use JSON
+    } else {
+      // For other types, use JSON
         const response = await fetch(url, {
-          method,
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(formData)
-        });
+        method,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData)
+      });
 
         if (!response.ok) {
           const errorData = await response.json().catch(() => ({ error: 'Unknown error' }));
@@ -199,13 +199,13 @@ function AdminDashboard() {
         }
 
         alert(`${type.charAt(0).toUpperCase() + type.slice(1)} saved successfully!`);
-      }
+    }
 
-      setEditing(null);
-      setFormData({});
+    setEditing(null);
+    setFormData({});
       setFormActors([]);
       setFormTags([]);
-      fetchData();
+    fetchData();
     } catch (error) {
       console.error('Error saving:', error);
       alert(`Error saving: ${error.message}`);

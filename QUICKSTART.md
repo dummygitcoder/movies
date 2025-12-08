@@ -1,118 +1,100 @@
-# 🚀 Quick Start Guide
+# Quick Start Guide
 
-## Step 1: Install Dependencies
+## Prerequisites Check
+
+- ✅ Node.js 18+ installed
+- ✅ MySQL 8.0+ running on localhost:3306
+- ✅ Python 3.8+ (optional, for organize_movies.py)
+
+## Step-by-Step Setup
+
+### 1. Database Setup
 
 ```bash
-# Install backend dependencies
+# Login to MySQL
+mysql -u root -p
+
+# Create database
+mysql -u root -p < backend/db/schema.sql
+```
+
+Or manually:
+```sql
+CREATE DATABASE movie_streaming_app;
+USE movie_streaming_app;
+-- Then run the SQL from backend/db/schema.sql
+```
+
+### 2. Backend Setup
+
+```bash
+cd backend
 npm install
 
-# Install frontend dependencies
-cd client
-npm install
-cd ..
-```
+# Create .env file (copy from .env.example or create manually)
+# Edit .env with your MySQL credentials:
+# DB_HOST=localhost
+# DB_PORT=3306
+# DB_USER=root
+# DB_PASSWORD=your_password
+# DB_NAME=movie_streaming_app
+# MOVIE_ROOT=F:/Movies/
+# PORT=3001
+# CORS_ORIGIN=http://localhost:5173
 
-## Step 2: Organize Your Movies (Optional)
-
-If you have messy movie files, organize them first:
-
-```bash
-# Dry run to see what will happen
-python organize_movies.py "D:\YourMoviesFolder" --dry-run
-
-# Actually organize the files
-python organize_movies.py "D:\YourMoviesFolder"
-```
-
-This will create the folder structure:
-```
-Movies/
-  MovieName1/
-    video.mp4
-    screencaps.zip
-  MovieName2/
-    video.mp4
-    screencaps.zip
-```
-
-## Step 3: Start the Application
-
-```bash
-# Start both backend and frontend
 npm run dev
 ```
 
-Or start them separately:
+Backend should start on `http://localhost:3001`
+
+### 3. Frontend Setup
 
 ```bash
-# Terminal 1: Backend
-npm run dev:server
-
-# Terminal 2: Frontend
-npm run dev:client
+# In a new terminal
+cd frontend
+npm install
+npm run dev
 ```
 
-## Step 4: Access the App
+Frontend should start on `http://localhost:5173`
 
-- Frontend: http://localhost:3000
-- Backend API: http://localhost:3001
+### 4. Verify Installation
 
-## Step 5: Add Your First Movie
+1. Open `http://localhost:5173` in your browser
+2. Navigate to Admin Dashboard
+3. Create a test movie, actor, or tag
+4. Check that data appears in MySQL database
 
-1. Go to **Admin Dashboard** (http://localhost:3000/admin)
-2. Click **Add Movie**
-3. Fill in the form:
-   - **Name**: Movie title
-   - **Video Path**: Relative path from Movies folder (e.g., `MovieName/video.mp4`)
-   - **Cover Path**: Path to cover image (e.g., `MovieName/cover.jpg`)
-   - **Duration**: Movie length in minutes
-   - **Year**: Release year
-   - **Screencaps ZIP Path**: Path to screencaps ZIP (e.g., `MovieName/screencaps.zip`)
-   - **360 VR Video**: Check if it's a 360 video
+## Common Issues
 
-4. Click **Save**
+### Database Connection Error
+- Verify MySQL is running: `mysql -u root -p`
+- Check credentials in `backend/.env`
+- Ensure database `movie_streaming_app` exists
 
-## Step 6: Add Actors and Tags
+### Port Already in Use
+- Change `PORT` in `backend/.env`
+- Update `CORS_ORIGIN` if port changed
+- Update `vite.config.js` proxy if backend port changed
 
-1. In Admin Dashboard, switch to **Actors** tab
-2. Add actors with profile and cover pictures
-3. Switch to **Tags** tab
-4. Add tags (e.g., "Action", "Comedy", "Sci-Fi")
+### Movie Files Not Found
+- Verify `MOVIE_ROOT` path exists (e.g., `F:/Movies/`)
+- Ensure video files are in correct structure:
+  ```
+  F:/Movies/
+    MovieName/
+      video.mp4
+      cover.jpg
+      screencaps.zip (optional)
+  ```
 
-## Step 7: Link Movies with Actors and Tags
+### CORS Errors
+- Ensure `CORS_ORIGIN` in backend `.env` matches frontend URL
+- Default: `http://localhost:5173`
 
-After creating movies, actors, and tags, you can link them:
+## Next Steps
 
-- Movies ↔ Actors: Many-to-many relationship
-- Movies ↔ Tags: Many-to-many relationship
-- Actors ↔ Tags: Many-to-many relationship
-
-(You'll need to add API endpoints or UI for this, or do it directly in the database)
-
-## Tips
-
-- **Video Paths**: Always use relative paths from the `Movies/` folder
-- **360 Videos**: Make sure to check the "360 VR Video" checkbox for 360 videos
-- **Screencaps**: Store as ZIP files to save space
-- **Database**: The SQLite database is created automatically at `server/database.db`
-
-## Troubleshooting
-
-### Videos not playing?
-- Check that video paths are correct and relative to `Movies/` folder
-- Ensure the video file exists at the specified path
-- Check browser console for errors
-
-### 360 videos not working?
-- Make sure `is_360` is set to `1` in the database
-- Check that videojs-vr plugin is loaded (check browser console)
-- Try refreshing the page
-
-### CORS errors?
-- Backend CORS is enabled for all origins in development
-- If issues persist, check `server/index.js` CORS configuration
-
-### Database errors?
-- Delete `server/database.db` to reset the database
-- The schema will be recreated on next server start
-
+1. Use `tools/organize_movies.py` to organize your movie files
+2. Add movies via Admin Dashboard
+3. Associate actors and tags with movies
+4. Enjoy streaming!
